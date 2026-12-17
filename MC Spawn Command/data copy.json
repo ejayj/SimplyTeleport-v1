@@ -1,9 +1,0 @@
-{
-  "helpMessage_active": true,
-  "joinMessage_active": true,
-  "announcement_active": true,
-  "announcement_repeatTime": 300,
-  "helpMessage": "This is our custom help menu. /help for regular.",
-  "joinMessage": "Welcome to the server!",
-  "announcement": "Type /helpw for our custom help menu!"
-}

@@ -3,11 +3,6 @@ package greatthej.simplyteleport;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-
-import org.apache.commons.lang3.ArraySorter;
-
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -19,7 +14,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.GsonBuilder;
 
-//make config file for custom help message, join message, repeating message, tick interval, and to turn each of these items on or off
 public class Config {
     // turn on/off certain messages
     private boolean helpMessage_active;
@@ -32,14 +26,12 @@ public class Config {
 
     // messages
     private String helpMessage;
-    //private ArrayList<String> helpMessagePage;
     private ArrayList<String> helpMessagePage;
     private int helpMessagePageLines;
     private String joinMessage;
     private String announcement;
 
     // config files
-
     private transient Path myfilepath = FabricLoader.getInstance().getConfigDir().resolve("simplyteleportConfig.json"); // ConfigFile
     private transient String filepath = myfilepath.toString();
 
@@ -72,19 +64,9 @@ public class Config {
         return this.helpMessage;
         }
     }
-
-    // public String[] gethelpMessagePageArray() {
-    //     return this.helpMessagePage;
-    // }
-
     public ArrayList<String> gethelpMessagePageArrayList() {
-        //return this.helpMessagePage;
-        
-        // ArrayList<String> copy = new ArrayList<String>();
-        // copy.add("abc");
         return HelpMessageToPages();
     }
-
 
     public String gethelpMessage(int page) {
         return this.helpMessagePage.get(page);
@@ -123,7 +105,6 @@ public class Config {
                 "{\n helpMessage_active=%s,\n helpMessage_Pages_active=%s, \n joinMessage_active=%s,\n announcement_active=%s,\n announcement_repeatTime=%s,\n helpMessage=%s,\n this.joinMessage=%s,\n helpMessage_Pages=%s, \n this.announcement=%s\n}",
                 this.helpMessage_active, this.helpMessagePages_Active, this.joinMessage_active, this.announcement_active,
                 this.announcement_repeatTime, this.helpMessage, this.helpMessagePage.toString(), this.helpMessagePageLines, this.joinMessage, this.announcement);
-                //Arrays.toString(this.helpMessagePage)
     }
 
     // constructor
@@ -193,41 +174,7 @@ public class Config {
         this.helpMessagePages_Active=false;
         this.joinMessage_active = true;
         this.announcement_active = true;
-
         this.announcement_repeatTime = 60 * 5;
-
-        // // var HelpCustom = Component.literal("=== CUSTOM SERVER HELP
-        // ===\n").withStyle(ChatFormatting.GREEN)
-        // .append(Component.literal("• Use /spawn to return to
-        // safety.\n").withStyle(ChatFormatting.GREEN))
-        // .append(Component.literal("• Use /msg <player> to
-        // whisper.\n").withStyle(ChatFormatting.GREEN))
-        // .append(Component.literal("Visit our website at:
-        // ").withStyle(ChatFormatting.GREEN))
-        // .append(Component.literal("example.com").withStyle(ChatFormatting.GREEN));
-
-        //TODO:
-        //I need to test this, and to make a way for someone to list ====how many pages / max pages===== there is
-        //should I hard code this? Or make it a [page count] option?
-        //create a way for a ====page 1/2==== to be listed for help pages
-
-
-        //Automate the page thing.
-        //set every line in the server help to the Help[] string array
-        //In SimplyTeleport.java, if a player wants a page, it will directly call help[page-1]; 
-        // and check that page is not 0, and that page-1 is not greater than help.length
-        // so there will pages, its just possible to be only one page
-        //be sure to make it to where this is listed on the mod page
-        //hard code ====page 1/1====
-
-        // test out build on actual server
-        // if config file works appropriately, and disperses of errors adequately, and utilizes help page function succesffuly,
-        // copy current build as pre-fin-3, upload  to git, and clean up code for packaging
-
-        
-
-        // a separate help list for ops? we'll see if requested. should set up my github/email to be alittle more interactive
-
 
         String defaultHelp ="§e================= SERVER HELP =================\n"+// how to color this though?
         "• §7Use §e/spawn §7to return to safety.\n" + 
@@ -236,13 +183,12 @@ public class Config {
                 "• §7Use §e/warplist §7to see a list of warps.\n" +
                 "• §7Use §e/setwarp <§fWarp Name§e> §7to create a warp.\n" +
                 "• §7Use §e/delwarp <§fWarp Name§e> §7to delete a warp.\n" +
-                "• §7Use §e/w <§fplayer§e> §7to whisper.\n" +
+                "• §7Use §e/w <§fplayer§e> §e<§fmessage§e> §7to whisper.\n" +
                 "Visit our website at: " +
                 "example.com";
 
-        //this.helpMessage = "This is our custom help menu. /help for regular.";
         this.helpMessage = defaultHelp;
-        this.helpMessagePage=null;//new ArrayList<>();
+        this.helpMessagePage=null;
         this.helpMessagePageLines = 0;
 
         this.joinMessage = "§6Welcome to the Server,§e §PlayerName§§6! Enjoy your stay.\n§7Type §b/helpw §7to see available server commands.";
@@ -295,10 +241,8 @@ public class Config {
     }
 
     public void WriteFile() {
-        // 2. Initialize Gson (use setPrettyPrinting() to format it nicely)
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-        // 3. Write to the file
         try (FileWriter writer = new FileWriter(this.filepath)) {
             gson.toJson(this, writer);
             System.out.println("JSON successfully written to file.");
@@ -326,8 +270,7 @@ public class Config {
         }
     }
 
-    public boolean checkFile() { // Config input_Config, String inputJSON + makes sure our config isn't null, or
-                                 // isn't missing any important values as null values
+    public boolean checkFile() { // Config input_Config, String inputJSON + makes sure our config isn't null, or isn't missing any important values as null values
         if (this.helpMessage_active == false && this.helpMessage_active == false && this.helpMessage_active == false
                 && this.announcement_repeatTime == 0 && this.helpMessage == null && this.joinMessage == null
                 && this.announcement == null) {
@@ -367,53 +310,31 @@ public class Config {
         for(int i=0;i<HelpText_Lines.length;i++){ //lets fill in pages for every 5
 
             if(HelpText_Lines[i].equals(ServerHelpBanner)){ //skip if its the default help banner. Should I do .contains "server help" instead?
-            //if(HelpText_Lines[i].contains("server help")) {
                 continue;
             }
 
             lines++;
 
             //new line ammendment 
-            if(lines==6){ //if on last line, don't add "new line"
+            if(lines==6 || i==HelpText_Lines.length-1){ //if on last line, don't add "new line"
                 tempString+=HelpText_Lines[i];
-            } else { //add new line
+            } else { 
                 tempString+=HelpText_Lines[i]+"\n";
             }
             
             if(lines==7){ //reset string and create new page every 5 lines
+                tempString+=HelpText_Lines[i]; //reset lines and string
                 HelpTextPages.add(tempString); //add String to page 1
                 lines=0;
-                tempString=" "; //reset lines and string
+                tempString=""; //reset lines and string
+            } else if (i==HelpText_Lines.length-1 && tempString!=""){ //if on last line, add the page even if it has less than 5 lines
+                HelpTextPages.add(tempString); //add String to page 1
+                break; //exit loop
             }
         }
 
-        //should I make lines an input value/optional?
         this.helpMessagePage=new ArrayList<>(HelpTextPages);
-        //return this.helpMessageAL;
-        // this.helpMessagePage=HelpTextPages.toArray(new String[0]); //without new String[0], would need to cast (String) from object every time i access the String
         return HelpTextPages;
     }
-
-    // public String[] HelpMessageToPages(){
-    //     //this.helpMessagePage=this.helpMessage.split("§PageBreak§"); //break at §PageBreak§
-        
-    //     String[] HelpText_Lines=this.helpMessage.split("\n"); //break each line at page break
-    //     String tempString="";
-    //     ArrayList<String> HelpTextPages = new ArrayList<String>();
-    //     int lines=0;
-        
-    //     for(int i=0;i<HelpText_Lines.length;i++){ //lets fill in pages for every 5
-    //         lines++;
-    //         tempString+=HelpText_Lines[i];
-    //         if(lines==5){ //reset string and create new page every 5 lines
-    //             HelpTextPages.add(tempString); //add String to page 1
-    //             lines=0;
-    //             tempString=""; //reset lines and string
-    //         }
-    //     }
-
-    //     this.helpMessagePage=HelpTextPages.toArray(new String[0]); //without new String[0], would need to cast (String) from object every time i access the String
-    //     return this.helpMessagePage;
-    // }
 
 }

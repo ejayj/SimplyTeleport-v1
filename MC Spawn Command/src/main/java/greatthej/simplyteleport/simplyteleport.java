@@ -29,29 +29,21 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 
 //TODO:
-//1. make warp help command
-//2. make config file (json?)
-//3. test 
-//4. clean code
 //5. publish github and modrinth; rename/remarket
 
-//NOTES:
-//It works!!! I can see the warp list.txt file
-//this means the user can edit the config file as needed!A Json helper would be helpful here.
-//make config file for custom help message, join message, repeating message, tick interval, and to turn each of these items on or off
 
 //Publication TODO:
-
 //how to make comments for config file
-//ideas
-//how to make descrptors for each wapr command so when other mods calls /help my command, they can see it.
-//make sure there are warp errors
-//try to overide help command
-
 // let them know, reloadhelpw will only change what the help message is if you update it. It will not affect "helpMessagePages" active or helpmessage=active
 
+
+//Features TODO:
+//how to make descrptors for each warp
+//how to edit /help command?
+//check for Warp errors?
 //have a way for them to inject their own custom banner for the help messag, and custom modifiers like: "§MaxPage§ or "§CurrentPage§"
-//this.helpMessage = this.helpMessage.replace("§PlayerName§", name); 
+// a separate help list for ops? we'll see if requested. should set up my github/email to be alittle more interactive
+
 
 public class simplyteleport implements ModInitializer {
 
@@ -59,7 +51,7 @@ public class simplyteleport implements ModInitializer {
     public static final String MOD_ID = "simplyteleport";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    // auto message
+    // auto message var
     private static int TICKS_INTERVAL;
     private static String announcement;
     private static String helpMessage;
@@ -77,19 +69,17 @@ public class simplyteleport implements ModInitializer {
     public void onInitialize() {
         // Initialize Warp Command Mod
         LOGGER.info("Hello Fabric world! simplyteleport Running from simplyteleport.java");
-        // Support instance = new Support();
         Config config = new Config();
-
-        // String mypath = myfile.toString();
-        System.out.println("Initializing mod");
+        //System.out.println("Initializing mod");
+        LOGGER.info("Initializing mod");
         Support.initialize();
+
         try {
             config.loadConfig();
             TICKS_INTERVAL = 60*3*20;//config.getAnnouncement_repeatTime() * 20;
             announcement = config.getAnnouncement();
             helpMessage = config.gethelpMessage();
             helpMessagePage=config.gethelpMessagePageArrayList();
-            //ArrayList<String> copy = new ArrayList<String>(config.gethelpMessagePageArrayList());
             helpMessageActive = config.gethelpMessage_active();
             helpMessagePages_Active = config.gethelpMessagePages_active();
             announcementMessageActive = config.getannouncement_active();
@@ -101,16 +91,13 @@ public class simplyteleport implements ModInitializer {
             e.printStackTrace();
         }
 
-        // register commmnd here
-        // notes: be sure to run server, not client.
 
         // ****************** */
         // Base Commands
         // ****************** */
 
         // automessages
-        if (announcementMessageActive) { // this may not work; but if announcement is not active it will skip
-                                         // registering this.
+        if (announcementMessageActive) { // this may not work; but if announcement is not active it will skip registering this.
             ServerTickEvents.END_SERVER_TICK.register(this::onServerTick); // auto message
         }
 
@@ -138,11 +125,6 @@ public class simplyteleport implements ModInitializer {
                     .executes(simplyteleport::home));
         });
 
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { // make op - for debug
-            dispatcher.register(Commands.literal("makeop")
-                    .executes(simplyteleport::makeop));
-        });
-
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { // go to warp[]
             dispatcher.register(Commands.literal("warp")
                     .then(Commands.argument("WarpName", StringArgumentType.string())
@@ -154,36 +136,35 @@ public class simplyteleport implements ModInitializer {
         // WARP COMMANDS
         // ****************** */
 
-
-        //todo: reload config mod option 
-
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { // SetWarp
+        // SetWarp
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { 
             dispatcher.register(Commands.literal("setwarp")
                     .then(Commands.argument("WarpName", StringArgumentType.string())
                             .executes(simplyteleport::setWarp)));
 
         });
 
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { // deleteWarp
+        // deleteWarp
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { 
             dispatcher.register(Commands.literal("delwarp")
                     .then(Commands.argument("WarpName", StringArgumentType.string())
                             .suggests(new WarpListSuggestionProvider())
                             .executes(simplyteleport::DeleteWarp)));
         });
 
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { // list warp
-            dispatcher.register(Commands.literal("listwarps") // list warp page 1
-                    .executes(simplyteleport::listWarps_page1)
+        //WarpList command
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { 
+            dispatcher.register(Commands.literal("warplist") 
+                    .executes(simplyteleport::listWarps_page1) // list warp page 1
                     .then(Commands.argument("page", IntegerArgumentType.integer()) // list warp page
                             .executes(simplyteleport::listWarps_pageX))
                     .then(Commands.argument("all", StringArgumentType.string()) // list all warps
                             .executes(simplyteleport::listWarps_all)));
         });
 
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { // deleteWarp
-            dispatcher.register(Commands.literal("reloadHelpwConfig")//.executes(context -> {context.getSource().sendSuccess(() -> Component.literal(helpMessage), false); return 1;}) //if(helhelpMessagePages_Active){ // list warp page
-                    //.executes(simplyteleport::listWarps_pageX));
-                    //.requires(source -> source.hasPermissionLevel(2))
+        //reloadHelpConfig (Requires Op) - for changing help 
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { 
+            dispatcher.register(Commands.literal("reloadHelpwConfig")
                     .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))
                     .executes(context -> {
                         System.out.println("we reach here 0"); 
@@ -193,7 +174,6 @@ public class simplyteleport implements ModInitializer {
                             announcement = config.getAnnouncement();
                             helpMessage = config.gethelpMessage();
                             helpMessagePage=config.gethelpMessagePageArrayList();
-                            //ArrayList<String> copy = new ArrayList<String>(config.gethelpMessagePageArrayList());
                             helpMessageActive = config.gethelpMessage_active();
                             helpMessagePages_Active = config.gethelpMessagePages_active();
                             announcementMessageActive = config.getannouncement_active();
@@ -201,7 +181,6 @@ public class simplyteleport implements ModInitializer {
                             context.getSource().sendSuccess(() -> Component.literal("Successfully reloaded config file!"), false);
                             return 1;
                         } catch (IOException e) {
-                            // TODO Auto-generated catch block
                             System.err.println("ERROR initializing Mod: - Config File LOAD ERROR");
                             e.printStackTrace();
                             context.getSource().sendFailure(Component.literal("ERROR initializing Mod: - Config File LOAD ERROR"));
@@ -211,14 +190,12 @@ public class simplyteleport implements ModInitializer {
                         
                     }));
                 });
-                        // context -> {System.out.println("we reach here 0"); return 1;
 
-                        //     }); 
-                        // });
 
+        //default HelpW
         if (helpMessageActive) { // if the custom help command is active, create your own custom help
-            CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { // deleteWarp
-                dispatcher.register(Commands.literal("helpw")//.executes(context -> {context.getSource().sendSuccess(() -> Component.literal(helpMessage), false); return 1;}) //if(helhelpMessagePages_Active){
+            CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { 
+                dispatcher.register(Commands.literal("helpw")
                         .executes(context -> {
                         System.out.println("we reach here 0");
                         context.getSource().sendSuccess(() -> Component.literal(helpMessage), false);
@@ -226,78 +203,50 @@ public class simplyteleport implements ModInitializer {
                     })
                     .then(Commands.argument("page", IntegerArgumentType.integer()) // list warp page
                             .executes(context -> {
-                                // int page1 = IntegerArgumentType.getInteger(context, "page");
-                                // context.getSource().sendSuccess(() -> Component.literal("Page: "+page1), false);
                                 int page = IntegerArgumentType.getInteger(context, "page");
                                 
                                 if(helpMessagePages_Active==true && helpMessagePage!=null){
-                                    //int page = IntegerArgumentType.getInteger(context, "page")-1;
-
                                      //check if valid page number 
                                     if(page>helpMessagePage.size()|| page<=0) {
                                         context.getSource().sendFailure(Component.literal("Invalid Help Page Option! There are only "+helpMessagePage.size()+" pages!"));
                                         return 0;
                                     }
-
-                                    context.getSource().sendSuccess(() -> Component.literal("§6================= Help Menu ============"), false);
                                     context.getSource().sendSuccess(() -> Component.literal(helpMessagePage.get(page-1)), false); //helpMessagePage[1]
-                                    context.getSource().sendSuccess(() -> Component.literal("§6================= Page "+page+" / "+helpMessagePage.size()+" ================="), false);
+                                    context.getSource().sendSuccess(() -> Component.literal("§6================= Help Page "+page+" / "+helpMessagePage.size()+" ================="), false);
                                     return 1;
                                 } else {
-                                    
-                                    //context.getSource().sendSuccess(() -> Component.literal("Help Pages are inactive. Just type /helpw! Status:" + helpMessagePages_Active), false);
                                     context.getSource().sendFailure(Component.literal("Help Pages are inactive. Just type /helpw! Status:" + helpMessagePages_Active));
                                     return 0;
                                 }
                                 })));
-                           // .executes(context -> {context.getSource().sendSuccess(() -> Component.literal(helpMessagePage[get.Page?]), false); return 1;})
-                        //.then(Commands.argument("all", StringArgumentType.string()) // list all warps
-                            //.executes(var dispatcher = server.getCommands().getDispatcher();dispatcher.execute("help", context.getSource());)));
-                        
             });
         }
 
+        //HelpW with pages
         if (helpMessagePages_Active) { // if the custom help command is active, create your own custom help
-            CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { // deleteWarp
-                dispatcher.register(Commands.literal("helpw")//.executes(context -> {context.getSource().sendSuccess(() -> Component.literal(helpMessage), false); return 1;}) //if(helhelpMessagePages_Active){
+            CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { 
+                dispatcher.register(Commands.literal("helpw")
                     .then(Commands.argument("page", IntegerArgumentType.integer()) // list warp page
                             .executes(context -> {
-                                // int page1 = IntegerArgumentType.getInteger(context, "page");
-                                // context.getSource().sendSuccess(() -> Component.literal("Page: "+page1), false);
                                 int page = IntegerArgumentType.getInteger(context, "page");
                                 
                                 if(helpMessagePage!=null){
-                                    //int page = IntegerArgumentType.getInteger(context, "page")-1;
-
                                      //check if valid page number 
                                     if(page<0 || page>helpMessagePage.size()){
                                         context.getSource().sendFailure(Component.literal("Invalid Help Page Option! There are only "+helpMessagePage.size()+" pages!"));
                                         return 0;
                                     }
-
-                                    context.getSource().sendSuccess(() -> Component.literal("§6=========== SERVER HELP p." + page + " ============"), false);
                                     context.getSource().sendSuccess(() -> Component.literal(helpMessagePage.get(page-1)), false); //helpMessagePage[1]
-                                    context.getSource().sendSuccess(() -> Component.literal("§6=========== "+page+" / "+helpMessagePage.size()+" ============="), false);
+                                    context.getSource().sendSuccess(() -> Component.literal("§6=========== Help Page "+page+" / "+helpMessagePage.size()+" ============="), false);
                                     return 1;
-                                } else {
-                                    
-                                    //context.getSource().sendSuccess(() -> Component.literal("Help Pages are inactive. Just type /helpw! Status:" + helpMessagePages_Active), false);
+                                } else 
+                                    {
                                     context.getSource().sendFailure(Component.literal("Help Pages are null. Just type /helpw! Status:" + helpMessagePages_Active));
                                     return 0;
                                 }
                                 })));
-                           // .executes(context -> {context.getSource().sendSuccess(() -> Component.literal(helpMessagePage[get.Page?]), false); return 1;})
-                        //.then(Commands.argument("all", StringArgumentType.string()) // list all warps
-                            //.executes(var dispatcher = server.getCommands().getDispatcher();dispatcher.execute("help", context.getSource());)));
-                        
             });
         }
-
-        // requires OP
-        // CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess,
-        // environment) -> { //deleteWarp
-        // dispatcher.register(Commands.literal("reloadWarpConfig").executes();
-        // });
 
     }
 
@@ -373,17 +322,15 @@ public class simplyteleport implements ModInitializer {
 
             var result = Support.setWarp(WarpName, cords);
 
-            // error saing warp (warp was not found after saving it)
             if (result == null || result == "false") {
                 System.err.println("Error saving warp occured");
                 context.getSource().sendFailure(Component.literal("Error saving warp."));
                 return 0;
             } else if (result != "true") {
-                String ResponseLocation = "@" + currentPos.x + " " + currentPos.y + " " + currentPos.z;
+                //String ResponseLocation = "@" + currentPos.x + " " + currentPos.y + " " + currentPos.z;
                 context.getSource().sendFailure(Component.literal("Warp Already Exists!"));
                 context.getSource().sendSuccess(() -> Component.literal("Saving Warp As:").withStyle(ChatFormatting.AQUA), false);
-                // context.getSource().sendSuccess(() -> Component.literal("Saving Warp As:
-                // "+result+" @"+ResponseLocation), false); //.withStyle(ChatFormatting.Azul)
+
                 context.getSource().sendSuccess(() -> Component.literal(result), false);
                 return 1;
             }
@@ -458,7 +405,7 @@ public class simplyteleport implements ModInitializer {
                 .withStyle(ChatFormatting.GOLD), false); // ======Warp List (Page 1/3)========
         context.getSource().sendSuccess(() -> Component.literal(WarpList).withStyle(ChatFormatting.GREEN), false);
         context.getSource().sendSuccess(() -> Component
-                .literal(" ====(Type /listwarp [Page#] To See The Next Page!)======").withStyle(ChatFormatting.GOLD),
+                .literal(" ====Use /warplist [Page] For More======").withStyle(ChatFormatting.GOLD),
                 false);
         return 1;
     }
@@ -512,7 +459,7 @@ public class simplyteleport implements ModInitializer {
         MinecraftServer server = context.getSource().getServer();// context.getSource().getServer();
         var dispatcher = server.getCommands().getDispatcher();
 
-        // 2. Get the Cords
+        // Get the Cords
         Double[] cords = Support.FindWarpCords(WarpName);
 
         // if no cords, warp not found erorr
@@ -537,38 +484,6 @@ public class simplyteleport implements ModInitializer {
 
     }
 
-    private static int warphelp(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        MinecraftServer server = context.getSource().getServer();
-        var dispatcher = server.getCommands().getDispatcher();
-
-        // tp player to list pos, find warp in file first- if not there, say "not"
-
-        // var HelpCustom = Component.literal("=== CUSTOM SERVER HELP
-        // ===\n").withStyle(ChatFormatting.GREEN)
-        // .append(Component.literal("• Use /spawn to return to
-        // safety.\n").withStyle(ChatFormatting.GREEN))
-        // .append(Component.literal("• Use /msg <player> to
-        // whisper.\n").withStyle(ChatFormatting.GREEN))
-        // .append(Component.literal("Visit our website at:
-        // ").withStyle(ChatFormatting.GREEN))
-        // .append(Component.literal("example.com").withStyle(ChatFormatting.GREEN));
-
-        
-
-        String customHelp = "=== CUSTOM SERVER HELP ===\n" + // how to color this though?
-                "• Use /spawn to return to safety.\n" +
-                "• Use /msg <player> to whisper.\n" +
-                "Visit our website at: " +
-                "example.com";
-
-        // dispatcher.execute("op _ejay_" ,
-        // context.getSource().withPermission(PermissionSet.ALL_PERMISSIONS));e
-        dispatcher.execute("help", context.getSource());
-        context.getSource().sendSuccess(() -> Component.literal(helpMessage), false);
-
-        return 1;
-    }
-
     private void onServerTick(MinecraftServer server) {
         if (announcementMessageActive) {
             tickCounter++;
@@ -580,7 +495,6 @@ public class simplyteleport implements ModInitializer {
                 // Broadcast a message to every player currently online
                 server.getPlayerList().broadcastSystemMessage(
                         Component.literal(announcement),
-                        // Component.literal("§eType §6/helpw §efor a list of useful commands!"),
                         false);
             }
         }
