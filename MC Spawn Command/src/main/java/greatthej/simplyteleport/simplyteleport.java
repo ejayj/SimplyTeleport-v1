@@ -28,23 +28,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 
-//TODO:
-//5. publish github and modrinth; rename/remarket
-
-
-//Publication TODO:
-//how to make comments for config file
-// let them know, reloadhelpw will only change what the help message is if you update it. It will not affect "helpMessagePages" active or helpmessage=active
-
-
-//Features TODO:
-//how to make descrptors for each warp
-//how to edit /help command?
-//check for Warp errors?
-//have a way for them to inject their own custom banner for the help messag, and custom modifiers like: "§MaxPage§ or "§CurrentPage§"
-// a separate help list for ops? we'll see if requested. should set up my github/email to be alittle more interactive
-
-
 public class simplyteleport implements ModInitializer {
 
     // required abstract methods

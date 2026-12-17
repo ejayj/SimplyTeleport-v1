@@ -13,21 +13,6 @@ import java.util.Arrays;
 import java.io.RandomAccessFile;
 import net.fabricmc.loader.api.FabricLoader;
 
-//TODO:
-
-//Set Up the flow:
-// 1 Load/check for file upon mod initialization - check for dupes and rewrite them -> Save file as ArrayList - > Write ArrayList to file to reformate file
-// STOP!!! Will ArrayList to File ensure the format is the same as what I need to CheckFile? enure this.
-// 2 then, when someone runs SetWarp -> Check ArrayList for Dupes, give error or just append? Just append. -> Add to ArrayList -> ArrayListTo File
-// Repeat same for Delete Warp -> Check ArrayList for Dupes, rewrite if needed, -> Delete from Array List -> Save ArrayList to File
-//3 Loadwarp just getsindedx of ArrayList char, and returns index so you can get warp coordinates
-
-
-// Final methods for Main minecraft Get/Set warp, Del Warp; Before copying into mod file.
-//^^ This seems to be done?
-// Once this flow is done, place this in mod package as separate file.
-//check in mod
-
 
 class WarpDocs {
     private static String filename_input = "warplist.txt";
@@ -492,9 +477,6 @@ public class Support extends WarpDocs {
 
         var warp_dict = WarpDocs.get_Warp_Dict();
         ArrayList<String> WarpList = new ArrayList<>();// "&6 Listing Warps!'\n";
-        String WarpList_string = "";// "&6 Listing Warps!'\n";
-
-        int TotalPages = get_WarpPages();
 
         if (Warp_Dict_isEmpty()) {
             System.out.println("WarpDict is Empty");
