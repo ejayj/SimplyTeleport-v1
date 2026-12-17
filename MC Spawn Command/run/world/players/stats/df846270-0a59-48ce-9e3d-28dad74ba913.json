@@ -1,0 +1,38 @@
+{
+  "stats": {
+    "minecraft:picked_up": {
+      "minecraft:dirt": 9,
+      "minecraft:blue_egg": 1
+    },
+    "minecraft:killed_by": {
+      "minecraft:skeleton": 5,
+      "minecraft:creeper": 1,
+      "minecraft:spider": 1,
+      "minecraft:zombie": 6
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 1023322,
+      "minecraft:walk_one_cm": 93264,
+      "minecraft:leave_game": 86,
+      "minecraft:walk_under_water_one_cm": 1726,
+      "minecraft:damage_taken": 3672,
+      "minecraft:damage_dealt": 78,
+      "minecraft:play_time": 1589750,
+      "minecraft:jump": 496,
+      "minecraft:time_since_death": 956889,
+      "minecraft:sprint_one_cm": 59762,
+      "minecraft:fall_one_cm": 5925,
+      "minecraft:total_world_time": 1589750,
+      "minecraft:fly_one_cm": 101535,
+      "minecraft:walk_on_water_one_cm": 8538,
+      "minecraft:crouch_one_cm": 228,
+      "minecraft:sneak_time": 85,
+      "minecraft:climb_one_cm": 364,
+      "minecraft:deaths": 14
+    },
+    "minecraft:used": {
+      "minecraft:blue_egg": 8
+    }
+  },
+  "DataVersion": 5023
+}

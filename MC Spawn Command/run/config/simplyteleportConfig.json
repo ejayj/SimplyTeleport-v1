@@ -1,0 +1,11 @@
+{
+  "helpMessage_active": true,
+  "helpMessagePages_Active": false,
+  "joinMessage_active": true,
+  "announcement_active": true,
+  "announcement_repeatTime": 300,
+  "helpMessage": "\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d SERVER HELP \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n• §7Use §e/spawn §7to return to safety.\n• §7Use §e/home §7to return to home.\n• §7Use §e/warp \u003c§fWarp Name§e\u003e §7to teleport to a warp.\n• §7Use §e/warplist §7to see a list of warps.\n• §7Use §e/setwarp \u003c§fWarp Name§e\u003e §7to create a warp.\n• §7Use §e/delwarp \u003c§fWarp Name§e\u003e §7to delete a warp.\n• §7Use §e/w \u003c§fplayer§e\u003e §7to whisper.\nVisit our website at: example.com",
+  "helpMessagePageLines": 0,
+  "joinMessage": "§6Welcome to the Server,§e §PlayerName§§6! Enjoy your stay.\n§7Type §b/helpw §7to see available server commands.",
+  "announcement": "§6[Announcement] §eType §6/helpw §efor a list of useful commands!"
+}
