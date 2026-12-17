@@ -1,11 +1,10 @@
 Simply Teleport first release! 
 
 # SimplyTeleport
+**Requires [Fabric API]([url](https://www.curseforge.com/minecraft/mc-mods/fabric-api))!**
 
 ## About
 Welcome to SimplyTeleport! This is a Fabric Vanilla+ Minecraft mod I've created just to add some pretty essential commands to the game. I did not see a lot of options for the newer Minecraft versions, do I've decided to develop one myself. If you have any problems, please email me at greatthej@gmail.com.
-
-**Requires [Fabric API]([url](https://www.curseforge.com/minecraft/mc-mods/fabric-api))!**
 
 ## Commands
 /spawn - Teleports you to spawn
