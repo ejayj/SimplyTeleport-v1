@@ -67,14 +67,14 @@ public class Support extends WarpDocs {
                     if (!Files.notExists(myfilepath)) {
                         System.out.println("Warp Config file created successfully!");
                         System.out.println(myfilepath);
-                        System.out.println(myfilepath.toString());
+                        //System.out.println(myfilepath.toString());
                     }
                 }
 
                 // Send message if found
                 System.out.println("Warp Config file already exists");
                 System.out.println(myfilepath);
-                System.out.println(myfilepath.toString());
+                //System.out.println(myfilepath.toString());
                 // Set Pathname To Support.java commands
 
             } catch (IOException e) {
@@ -924,19 +924,18 @@ public class Support extends WarpDocs {
 
         // check if dict is empty
         if (warp_dict.size() == 0) { // check if dict is empty. try to fill if it is.
-            String result = CheckFile();
-            System.out.println(result);
+            //String result = CheckFile();
+            //System.out.println(result); //this is already printed in CheckFile() method, so no need to print it again here.
             // abort
             if (warp_dict.size() == 0) {
-                System.out.println("Dict is empty. Please check file to ensure no data is erased!");
+                //System.out.println("Dict is empty. Please check file to ensure no data is erased!");
 
                 if (File_isEmpty()) {
-                    System.out.println("File is empty. Please check file to ensure no data is erased!");
+                    //System.out.println("File is empty. Please check file to ensure no data is erased!");
                     System.out.println("File and warpdict is empty.");
                     return true;
                 }
-                System.err.println(
-                        "Warp dict is empty, but file is not empty (may be too shot of file). Please check file.");
+                System.err.println("Warp dict is empty, but file is not empty (may be too shot of file). Please check file.");
                 return false;
             }
         }
