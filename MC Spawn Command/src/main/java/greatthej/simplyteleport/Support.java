@@ -3,7 +3,6 @@ package greatthej.simplyteleport;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.io.File;
@@ -52,7 +51,7 @@ class WarpDocs {
 
 public class Support extends WarpDocs {
 
-    public static void initialize() { // forgot the purpose of this. I think it was to do a check file, but
+    public static void initialize() { // forgot the purpose of this is to do a check file
 
         boolean FirstRun = WarpDocs.get_FirstRun();
         Path myfilepath = WarpDocs.get_FilePath();
@@ -67,16 +66,12 @@ public class Support extends WarpDocs {
                     if (!Files.notExists(myfilepath)) {
                         System.out.println("Warp Config file created successfully!");
                         System.out.println(myfilepath);
-                        //System.out.println(myfilepath.toString());
                     }
                 }
 
                 // Send message if found
                 System.out.println("Warp Config file already exists");
                 System.out.println(myfilepath);
-                //System.out.println(myfilepath.toString());
-                // Set Pathname To Support.java commands
-
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -87,77 +82,6 @@ public class Support extends WarpDocs {
         } else {
             WriteWarpDictToFile();
         }
-    }
-
-    public void Find_or_CreateFile() {
-        var filename = WarpDocs.get_FilePathString();
-        System.out.println("Find_or_CreateFile");
-        Path file = Path.of(filename);
-        try {
-            // Create the empty file with default permissions, etc.
-            Files.createFile(file);
-            System.out.println("1");
-        } catch (FileAlreadyExistsException x) {
-            System.err.format("file named %s" + " already exists%n", file);
-            System.out.println("1b");
-        } catch (IOException x) {
-            // Some other sort of failure, such as permissions.
-            System.err.format("createFile error: %s%n", x);
-            System.out.println("1c");
-        }
-    }
-
-    public void ReadFile() {
-        var filename = WarpDocs.get_FilePathString();
-        System.out.println("ReadFile()");
-        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                System.out.println(line);
-                System.out.println("2");
-            }
-        } catch (IOException e) {
-            System.out.println("Error reading file.");
-        }
-    }
-
-    public void FindOrCreateFile() {
-        System.out.println("WriteFile()");
-        var filename = WarpDocs.get_FilePathString();
-        try {
-            File file = new File(filename);
-            if (file.createNewFile()) {
-                System.out.println("File created: " + file.getName());
-            } else {
-                System.out.println("File already exists.");
-            }
-        } catch (IOException e) {
-            System.out.println("An error occurred.");
-            e.printStackTrace();
-        }
-    }
-
-    public void WriteFile() {
-        var filename = WarpDocs.get_FilePathString();
-        System.out.println("WriteFile()");
-        try {
-            FileWriter myWriter = new FileWriter(filename, true);
-            myWriter.append("Files in Java might be tricky, but it is fun enough!");
-            myWriter.append("\n");
-            // myWriter.newLine();
-            myWriter.close();
-            System.out.println("Successfully wrote to the file.");
-        } catch (IOException e) {
-            System.out.println("An error occurred.");
-            e.printStackTrace();
-        }
-    }
-
-    public static void DeleteLine(String filename, BufferedReader br) { // deletes line in file
-    }
-
-    public static void OverWriteLine() { // overwrites line in file with new line
-
     }
 
     public static String CheckFile() { // checks that file is in proper [] array format
@@ -244,48 +168,6 @@ public class Support extends WarpDocs {
         }
 
         return "Line is valid";
-    }
-
-    public static String CheckFile_old(String filename) { // checks that file is in proper [] array format
-
-        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                while ((line = br.readLine()) != null) {
-                    if (line.startsWith("[") && (line.endsWith("]") || line.endsWith("],"))) { // check if line starts with [ and ends with ] or ],
-                        line = line.replace("[", "").replace("]", ""); // remove brackets
-
-                        String[] warp_info = line.split(","); // split by comma
-
-                        for (int i = 0; i < warp_info.length; i++) { // check if array has less than 4 elements
-                            if (i == 0) {
-                                String warp_name = warp_info[i].toString().replace("\"", "");
-                                System.out.println(warp_name);
-                            } else {
-                                try { // check if warp coords are actually numbers.
-                                    String warp_cord = warp_info[i].toString().replace("\"", "");
-                                    Double.parseDouble(warp_cord); // check if cord is a number
-                                    // System.out.println(warp_cord);
-                                } catch (NumberFormatException e) {
-                                    String error = "Invalid cord: " + warp_info[i];
-                                    System.out.println(error);
-                                    return error; // delete line at this point. if file is empty, it was an invalid
-                                                  // file.
-                                }
-                            }
-
-                        }
-
-                    } else {
-                        System.out.println("Invalid line: " + line);
-                    }
-                }
-            }
-        } catch (IOException e) {
-            System.out.println("Error reading file.");
-        }
-        System.out.println("File is valid");
-        return "File is valid";
     }
 
     public static void LoadLineToArray(String[] warp_info) { // loads file into array
@@ -459,11 +341,6 @@ public class Support extends WarpDocs {
             }
         }
 
-        // next todo
-        // test out if this prints 5 warps at a time and breaks if the index is greater
-        //System.out.println("Here is your WarpList String. Printing...");
-        //System.out.println(WarpList_string);
-
         return WarpList_string;
     }
 
@@ -482,7 +359,6 @@ public class Support extends WarpDocs {
             System.out.println("WarpDict is Empty");
 
         } else {
-            //System.out.println("Printing ArrayList");
             for (int i = 0; i < warp_dict.size(); i++) {
                 String WarpName = warp_dict.get(i)[0];
                 WarpList.add(WarpName);
@@ -554,7 +430,6 @@ public class Support extends WarpDocs {
         }
 
         Double[] cords = ReturnArrayCords(warp_dict.get(index));
-        //System.out.println("Found Warp Cords For: " + warpname + " - " + Arrays.toString(cords));
         return cords;
     }
 
@@ -669,38 +544,6 @@ public class Support extends WarpDocs {
         }
     }
 
-    public boolean old_SetWarp(String[] warp_array) {
-        var warp_dict = WarpDocs.get_Warp_Dict();
-        System.out.println("Attempting to add warp: " + warp_array[0]);
-
-        // check array if its correct format
-        if (checkArray(warp_array)) {
-
-            // check if warp already exists
-            if (FindWarpCords(warp_array[0]) != null) { // if FindWarpCords isn't null; meaning it pulls a result
-                System.err.println("Warp " + warp_array[0] + " Already Exists!");
-                return false;
-            }
-        }
-
-        // if warp format is valid and not a duplicate, add warp to dict
-        System.out.println("Adding warp " + warp_array[0] + " ...");
-        warp_dict.add(warp_array);
-        WarpDocs.set_Warp_Dict(warp_dict); // save warp dict
-        // check if warp was added to dict
-        if (FindWarpCords(warp_array[0]) != null) { // if FindWarpCords does not pull up null entry; meaning it is in
-                                                    // dict
-            System.out.println("Successfully added warp: " + warp_array[0]);
-            WriteWarpDictToFile();
-            return true;
-        }
-
-        // if we reach here, warp not added
-        System.err.println(
-                "Error, attempted to add warp: " + warp_array[0] + " But warp was not found in Dict. Error code 77712");
-        return false;
-    }
-
     public boolean checkArray(String[] name) {
         // check if array is correct length
         if (name.length != 4) {
@@ -757,20 +600,9 @@ public class Support extends WarpDocs {
 
             return false; // unsuccessful, warp still there for some reason?
         }
-        // Find Warp in warp_dict.getIndexOf("WarpName") and delete
-        // warp.dict.get(index); then save to file
+
     }
 
-    public String[] LoadWarp(String warp_name) {
-        // Find Warp in warp_dict.getIndexOf("WarpName") and return
-        // warp.dict.get(index); then have temp = the return, so i can do temp[1][2][3]
-        // to get coordinates for warp or Array.toString(warp_dict.get(index));
-        return null;
-    }
-
-    public void ArrayListToFile() {
-        // write warp_dict to file
-    }
 
     public static String setWarp(String WarpName, String[] Cords) {
         System.out.println("Saving Pos");
@@ -948,22 +780,6 @@ public class Support extends WarpDocs {
                 myWriter.append(Arrays.toString(warp_dict.get(i)).replace(" ", ""));
                 myWriter.append("\n");
             }
-            myWriter.close();
-            System.out.println("Successfully wrote to the file.");
-        } catch (IOException e) {
-            System.out.println("An error occurred.");
-            e.printStackTrace();
-        }
-    }
-
-    public void WriteFile2(String[] single_warp_array) {
-        var warp_dict = WarpDocs.get_Warp_Dict();
-        var filename = WarpDocs.get_FilePathString();
-        System.out.println("WriteFile()");
-        try {
-            FileWriter myWriter = new FileWriter(filename, false);
-            myWriter.write(Arrays.deepToString(warp_dict.toArray())); // not warp_dict.toString()
-            myWriter.append("\n");
             myWriter.close();
             System.out.println("Successfully wrote to the file.");
         } catch (IOException e) {

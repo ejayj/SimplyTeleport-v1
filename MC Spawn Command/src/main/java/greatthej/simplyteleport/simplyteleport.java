@@ -12,7 +12,6 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 
-import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
@@ -21,7 +20,6 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.PermissionProviderCheck;
-import net.minecraft.server.permissions.PermissionSet;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.ChatFormatting;
@@ -56,10 +54,10 @@ public class simplyteleport implements ModInitializer {
 
     @Override
     public void onInitialize() {
+
         // Initialize Warp Command Mod
         LOGGER.info("Hello Fabric world! simplyteleport Running from simplyteleport.java");
         Config config = new Config();
-        //System.out.println("Initializing mod");
         LOGGER.info("Initializing mod");
         Support.initialize();
 
@@ -75,13 +73,12 @@ public class simplyteleport implements ModInitializer {
             joinMessageActive = config.getjoinMessage_active();
             
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             System.err.println("ERROR initializing Mod: - Config File LOAD ERROR");
             e.printStackTrace();
         }
 
         // automessages
-        if (announcementMessageActive) { // this may not work; but if announcement is not active it will skip registering this.
+        if (announcementMessageActive) { 
             ServerTickEvents.END_SERVER_TICK.register(this::onServerTick); // auto message
         }
 
@@ -92,40 +89,16 @@ public class simplyteleport implements ModInitializer {
 
             // Send a private welcome message directly to that specific player
             if (joinMessageActive) { // if joinMessage is turned on, send one tot he player.
-                player.sendSystemMessage(Component.literal(config.getjoinMessage(playerName))); // if config file
-                                                                                                // contains §PlayerName§
+                player.sendSystemMessage(Component.literal(config.getjoinMessage(playerName))); // if config file contains §PlayerName§
             }
         });
-
-
-        //In 26.4 we have to register command argument type
-        //
-        // import net.fabricmc.api.ModInitializer;
-        // import net.minecraft.core.Registry;
-        // import net.minecraft.core.registries.BuiltInRegistries;
-        // import net.minecraft.resources.Identifier;
-        //
-        // Registry.register(
-        //     BuiltInRegistries.COMMAND_ARGUMENT_TYPE,
-        //     Identifier.fromNamespaceAndPath(MOD_ID, "example_mode"),
-        //     StringArgument.TYPE
-        // );
-    
-
 
         // ****************** */
         // Base Commands
         // ****************** */
        
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { // teleport to spawn
-            dispatcher.register(Commands.literal("spawn").executes(simplyteleport::spawn));//.executes(context -> {
-                // BlockPos spawnPos = context.getSource().getLevel().getRespawnData().pos();
-                // String commandToRun = "tp @p " + spawnPos.getX() + " " + spawnPos.getY() + " " + spawnPos.getZ();
-                // dispatcher.execute(commandToRun, context.getSource().withPermission(PermissionSet.ALL_PERMISSIONS));
-                // context.getSource().sendSuccess(() -> Component.literal("Teleported to spawn"), false);
-                // return 1;
-            
-                    //.executes(simplyteleport::spawn));
+            dispatcher.register(Commands.literal("spawn").executes(simplyteleport::spawn));
         });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { // teleport to bed; Check if there's a bed?
@@ -176,7 +149,7 @@ public class simplyteleport implements ModInitializer {
                     .requires(new PermissionProviderCheck<>(
                             new PermissionCheck.Require(Permissions.COMMANDS_MODERATOR)))
                     .executes(context -> {
-                        //System.out.println("we reach here 0"); 
+                        
                         try {
                             config.loadConfig();
                             TICKS_INTERVAL = 60*3*20;//config.getAnnouncement_repeatTime() * 20;
@@ -206,7 +179,7 @@ public class simplyteleport implements ModInitializer {
             CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> { 
                 dispatcher.register(Commands.literal("helpw")
                         .executes(context -> {
-                        //System.out.println("we reach here 0");
+                        
                         context.getSource().sendSuccess(() -> Component.literal(helpMessage), false);
                         return 1;
                     })
@@ -215,7 +188,8 @@ public class simplyteleport implements ModInitializer {
                                 int page = IntegerArgument.getInteger(context, "page");
                                 
                                 if(helpMessagePages_Active==true && helpMessagePage!=null){
-                                     //check if valid page number 
+                                    
+                                    //check if valid page number 
                                     if(page>helpMessagePage.size()|| page<=0) {
                                         context.getSource().sendFailure(Component.literal("Invalid Help Page Option! There are only "+helpMessagePage.size()+" pages!"));
                                         return 0;
@@ -264,22 +238,14 @@ public class simplyteleport implements ModInitializer {
     // ****************** */
 
     private static int home(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        CommandDispatcher<CommandSourceStack> dispatcher = new CommandDispatcher<>();
-
+    
         var player = context.getSource().getPlayer();
 
-        // 1. get server from context
+        // get server from context
         MinecraftServer server = context.getSource().getServer();
         CommandSourceStack source = server.createCommandSourceStack();
 
-        // 2. Get the Command Dispatcher
-        // var dispatcherA = server.getCommands().getDispatcher(); //depricated
-        //var dispatcher = server.getCommands().getDispatcher(); //depricated
-        
-        //context.getSource().getServer().getCommands().getDispatcher(); does not work
-        
-
-        // 3. Execute command to current context
+        // Execute command to current context
         if (player instanceof ServerPlayer serverPlayer) {
             var respawnPos = serverPlayer.getRespawnConfig();
 
@@ -288,8 +254,7 @@ public class simplyteleport implements ModInitializer {
                 BlockPos respawn = respawnPos.respawnData().pos();
                 System.out.println("Found player spawn at: " + respawnPos);
                 String commandToRun = "tp @p " + respawn.getX() + " " + respawn.getY() + " " + respawn.getZ();
-                //dispatcher.execute(commandToRun, context.getSource().withPermission(PermissionSet.ALL_PERMISSIONS));
-                    server.getCommands().performPrefixedCommand(source, commandToRun);
+                server.getCommands().performPrefixedCommand(source, commandToRun);
 
                 context.getSource().sendSuccess(() -> Component.literal("successfuly set home"), false);
                 return 1;
@@ -304,26 +269,19 @@ public class simplyteleport implements ModInitializer {
     }
 
     private static int spawn(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        CommandDispatcher<CommandSourceStack> dispatcher = new CommandDispatcher<>();
-        // 1. get server from context
+
+        //get server from context
         MinecraftServer server = context.getSource().getServer();
         CommandSourceStack source = server.createCommandSourceStack();
-        // 2. Get the Command Dispatcher
-        //var dispatcher = server.getCommands().getDispatcher();
 
-        //context.getSource().getServer().getCommands().getDispatcher();
-
-
-        // 2.b Get world Spawn Location
+        //Get world Spawn Location
         BlockPos spawnPos = context.getSource().getLevel().getRespawnData().pos();
         String commandToRun = "tp @p " + spawnPos.getX() + " " + spawnPos.getY() + " " + spawnPos.getZ();
 
         
-        // 3. Execute command to current context
+        //Execute command to current context
         try {
-            dispatcher.execute(commandToRun, context.getSource().withPermission(PermissionSet.ALL_PERMISSIONS));
             server.getCommands().performPrefixedCommand(source, commandToRun);
-
             context.getSource().sendSuccess(() -> Component.literal("Teleported to spawn"), false);
             return 1;
         } catch (Exception e) {
@@ -336,6 +294,7 @@ public class simplyteleport implements ModInitializer {
 
     @SuppressWarnings("null")
     private static int setWarp(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+
         var player = context.getSource().getPlayer();
 
         if (player instanceof ServerPlayer serverPlayer) {
@@ -403,8 +362,7 @@ public class simplyteleport implements ModInitializer {
             return 0;
         }
 
-        context.getSource()
-                .sendSuccess(() -> Component.literal("======Warp List========").withStyle(ChatFormatting.GOLD), false); // ======Warp List (Page 1/3)========
+        context.getSource().sendSuccess(() -> Component.literal("======Warp List========").withStyle(ChatFormatting.GOLD), false); // ======Warp List (Page 1/3)========
         context.getSource().sendSuccess(() -> Component.literal(WarpList).withStyle(ChatFormatting.GREEN), false);
         return 1;
     }
@@ -474,27 +432,25 @@ public class simplyteleport implements ModInitializer {
         return 1;
         } catch (Exception e) {
             System.err.println("Error Listing Warps...No Warps Found!");
-            context.getSource().sendFailure(Component.literal("Error Listing Warps...No Warps Found!")); // .withStyle(ChatFormatting.RED)
+            context.getSource().sendFailure(Component.literal("Error Listing Warps...No Warps Found!")); 
             return 0;
         }
     }
 
     private static int warp(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        CommandDispatcher<CommandSourceStack> dispatcher = new CommandDispatcher<>();
+
         String WarpName = StringArgument.getString(context, "WarpName");
 
         // get server and dispatcher from context
-        MinecraftServer server = context.getSource().getServer();// context.getSource().getServer();
+        MinecraftServer server = context.getSource().getServer();
         CommandSourceStack source = server.createCommandSourceStack();
-
-        //var dispatcher = server.getCommands().getDispatcher();
             
         // Get the Cords
         Double[] cords = Support.FindWarpCords(WarpName);
 
         // if no cords, warp not found erorr
         if (cords == null) {
-            context.getSource().sendFailure(Component.literal("Unable to warp! Warp not found.")); // .withStyle(ChatFormatting.RED)
+            context.getSource().sendFailure(Component.literal("Unable to warp! Warp not found.")); 
             return 0;
         }
 
@@ -502,15 +458,14 @@ public class simplyteleport implements ModInitializer {
 
         // Execute command
         try {
-            //dispatcher.execute(commandToRun, context.getSource().withPermission(PermissionSet.ALL_PERMISSIONS));
             server.getCommands().performPrefixedCommand(source, commandToRun);
 
             context.getSource().sendSuccess(() -> Component.literal("Teleporting to Warp: %s".formatted(WarpName))
-                    .withStyle(ChatFormatting.GOLD), false); // +" @"+cordsString
+                    .withStyle(ChatFormatting.GOLD), false);
             return 1;
         } catch (Exception e) {
             System.out.println(e);
-            context.getSource().sendFailure(Component.literal("Unable to warp!")); // .withStyle(ChatFormatting.RED)
+            context.getSource().sendFailure(Component.literal("Unable to warp!"));
             return 0;
         }
 
