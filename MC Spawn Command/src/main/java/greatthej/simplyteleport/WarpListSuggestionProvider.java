@@ -2,18 +2,19 @@ package greatthej.simplyteleport;
 
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.server.MinecraftServer;
 import java.util.concurrent.CompletableFuture;
 
 
-public class WarpListSuggestionProvider implements SuggestionProvider<CommandSourceStack> {
+public class WarpListSuggestionProvider implements ServerOnlyCustomSuggestion {
 	@Override
-	public CompletableFuture<Suggestions> getSuggestions(CommandContext<CommandSourceStack> context,
-			SuggestionsBuilder builder) throws CommandSyntaxException {
-
+	public CompletableFuture<Suggestions> generate(MinecraftServer server,
+			CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) throws CommandSyntaxException
+	{
 		String[] Warps = Support.ListWarps2().toArray(new String[0]);
 
 		String input = builder.getRemaining().toLowerCase();

@@ -323,7 +323,7 @@ public class Support extends WarpDocs {
             return null;
 
         } else {
-            System.out.println("Printing ArrayList");
+            //System.out.println("Printing ArrayList");
             for (int i = 0; i < warp_dict.size(); i++) {
                 System.out.println(Arrays.toString(warp_dict.get(i)));
                 // String[] a = warp_dict.get(i);
@@ -342,7 +342,7 @@ public class Support extends WarpDocs {
             System.out.println("WarpDict is Empty");
 
         } else {
-            System.out.println("Printing ArrayList");
+            //System.out.println("Printing ArrayList");
             for (int i = 0; i < warp_dict.size(); i++) {
                 String WarpName = warp_dict.get(i)[0];
                 if (i == 0) {
@@ -363,7 +363,7 @@ public class Support extends WarpDocs {
             System.out.println("WarpDict is Empty");
 
         } else {
-            System.out.println("Printing ArrayList");
+            //System.out.println("Printing ArrayList");
             for (int i = 0; i < warp_dict.size(); i++) {
                 String WarpName = warp_dict.get(i)[0];
                 WarpList.add(WarpName);
@@ -461,8 +461,8 @@ public class Support extends WarpDocs {
 
         // next todo
         // test out if this prints 5 warps at a time and breaks if the index is greater
-        System.out.println("Here is your WarpList String. Printing...");
-        System.out.println(WarpList_string);
+        //System.out.println("Here is your WarpList String. Printing...");
+        //System.out.println(WarpList_string);
 
         return WarpList_string;
     }
@@ -482,7 +482,7 @@ public class Support extends WarpDocs {
             System.out.println("WarpDict is Empty");
 
         } else {
-            System.out.println("Printing ArrayList");
+            //System.out.println("Printing ArrayList");
             for (int i = 0; i < warp_dict.size(); i++) {
                 String WarpName = warp_dict.get(i)[0];
                 WarpList.add(WarpName);
@@ -499,7 +499,7 @@ public class Support extends WarpDocs {
             System.out.println("WarpDict is Empty");
 
         } else {
-            System.out.println("Printing ArrayList");
+            //System.out.println("Printing ArrayList");
             for (int i = 0; i < warp_dict.size(); i++) {
                 String WarpName = warp_dict.get(i)[0];
                 WarpList.add(WarpName);
@@ -516,7 +516,7 @@ public class Support extends WarpDocs {
             System.out.println("WarpDict is Empty");
 
         } else {
-            System.out.println("Printing ArrayList");
+            //");
             for (int i = 0; i < warp_dict.size(); i++) {
                 String WarpName = warp_dict.get(i)[4]; // this is not setup yet; but im thinking it will have who
                                                        // created it and when.
@@ -554,7 +554,7 @@ public class Support extends WarpDocs {
         }
 
         Double[] cords = ReturnArrayCords(warp_dict.get(index));
-        System.out.println("Found Warp Cords For: " + warpname + " - " + Arrays.toString(cords));
+        //System.out.println("Found Warp Cords For: " + warpname + " - " + Arrays.toString(cords));
         return cords;
     }
 
@@ -753,16 +753,7 @@ public class Support extends WarpDocs {
             WriteWarpDictToFile();
             return true;
         } else {
-            System.err.println(
-                    "Still found warp in Dict after Attempted removal of warp: " + warp_name + "error code 77713"); // code
-                                                                                                                    // 7713
-                                                                                                                    // means
-                                                                                                                    // something
-                                                                                                                    // is
-                                                                                                                    // there
-                                                                                                                    // that
-                                                                                                                    // shouldnt
-                                                                                                                    // be
+            System.err.println("Still found warp in Dict after Attempted removal of warp: " + warp_name + "error code 77713"); // code 7713 means something is there that shouldn't be
 
             return false; // unsuccessful, warp still there for some reason?
         }
@@ -787,7 +778,7 @@ public class Support extends WarpDocs {
         var warp_dict = WarpDocs.get_Warp_Dict();
         String[] Warp = { WarpName, Cords[0], Cords[1], Cords[2] };
 
-        System.out.println("printing passedd warp array\n " + Arrays.toString(Warp));
+        //System.out.println("printing passedd warp array\n " + Arrays.toString(Warp));
         warp_dict.add(Warp);
         WarpDocs.set_Warp_Dict(warp_dict);
         WriteWarpDictToFile();
