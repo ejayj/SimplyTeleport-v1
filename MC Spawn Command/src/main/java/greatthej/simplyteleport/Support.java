@@ -278,17 +278,9 @@ public class Support extends WarpDocs {
         }
 
         var warp_dict = WarpDocs.get_Warp_Dict();
-        ArrayList<String> WarpList = new ArrayList<>();// "&6 Listing Warps!'\n";
         String WarpList_string = "";// "&6 Listing Warps!'\n";
 
-        int TotalPages = get_WarpPages();
 
-        // get range of warps requested
-        // e.g. page 1=warps1=5; page 2=warps 6-10; wpage 3=warps 11-15;
-        // so if they want page 2; it would be warp1-5+5==5,6,7,8,9,10; page 3 would be
-        // warp1-5+(5x2))->10,11,12,13,14,15 etc. etc. etc.
-        // so the math is to loop for 5 warpss as usual, then multiply 5 by the pages
-        // requested. if page 1 requested, , do 5x0
         int warp_selection = 0;
         for (int j = 0; j < 5; j++) { // go through 5 loops per page
 
